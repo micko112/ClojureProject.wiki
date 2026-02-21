@@ -1,6 +1,6 @@
 # Leaderboard Ranking Logic
 
-This pageexplains how users ranking and position changes (delta) are calculated.
+This section explains how users ranking and position changes (delta) are calculated.
 The leaderboard ranks users based on their earned XP within a selected time period (:daily, :weekly, :monthly, :all-time). The system secure that ranking is in right order, good handling of ties and clear position changes between periods.
 
 ## Ranking With Ties
@@ -56,6 +56,56 @@ Each ranking snapshot is deterministic:
 * Same inputs always produce the same ordering
 * No randomness is involved
 * Ranking logic is stable and transparent
+
+
+# Activity Creation Logic
+
+This section explains how new activities are created and how XP is calculated and applied to the user.
+
+Activity creation is implemented as a **Datomic transaction function** _(:activity/add)_.
+
+This ensures that activity insertion and XP update happen atomically inside the database.
+
+## Transaction Function: :activity/add
+
+The transaction function receives the following parameters:
+* db
+* username
+* activity-type-key
+* duration
+* intensity
+* start-time
+
+### Step 1 - Pulling entities from Database
+
+The system first pull user by username, then it pulls activity-type and xp-per-minute by activity-type key.
+
+### Step 2 - Calculating XP
+
+XP gained from an activity is calculated as:
+gained-xp = duration × xp-per-minute × intensity
+
+The system then:
+1. Reads the user’s current XP (defaults to 0 if missing)
+2. Calculate new total-xp as sum of current and gained XP
+
+## Atomic Update
+
+The transaction performs two operations in a single atomic step:
+1. Inserts a new :activity entity
+2. Updates the user's total XP
+
+This logic runs in Datomic transactional function so:
+* XP can't be out of sync with activities.
+* XP can't be partially added
+
+### Application-Level Function
+The public function add-activity!:
+1. Validates input using Malli
+2. Executes the :activity/add transaction
+3. Returns the transaction result
+
+Validation is done before the transaction so only valid valid data can reach the database.
 
 
 
