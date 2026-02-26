@@ -1,5 +1,3 @@
-# Architecture
-
 This page explains how BeBetter is structured and most importantly why it is structured that way.
 
 The system is intentionally simple. There is no unnecessary layering, every component exists because it has clear purpose.
