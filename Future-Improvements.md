@@ -36,7 +36,7 @@ Profile customization could be added. Not cosmetic-heavy, but meaningful:
 Following system should be introduced. Users should be able to follow specific users instead of seeing global activity only. This creates smaller, meaningful accountability circles instead of one large pool.
 
 ## Social aspect
-Currently, s
+
 Currently, social interaction is limited to activity visibility and global leaderboard.
 
 Private groups should be introduced. Groups could have:
@@ -45,20 +45,12 @@ Private groups should be introduced. Groups could have:
 * Shared challenges
 * Group-only activity visibility
 
-Challenge system should be implemented. Users could join time-bound challenges such as:
-
-* 30-day discipline streak
-* Weekly intensity goal
-* Category-based competitions
-
 ## Analytics & Reporting
 
 Current reporting is functional but basic, daily report only contains daily activities and XP earned in day.
 
 Future improvements should include:
 * Weekly and monthly performance comparison
-* XP trend over time
-* Category distribution analysis
 * Personal best tracking
 
 ## Frontend improvements
