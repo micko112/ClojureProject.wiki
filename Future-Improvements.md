@@ -1,5 +1,3 @@
-# Future Improvements
-
 This page describes improvements that should be implemented in the future.
 The current version of the system is focused on correctness and functionality.
 It works. It is consistent. It proves the concept.
